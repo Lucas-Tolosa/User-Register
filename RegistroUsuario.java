@@ -109,7 +109,7 @@ public class RegistroUsuario {
 			e.printStackTrace();
 			
 		}
-		return "Usuario inexistente";
+		return null;
 	}
 	public static void actualizarContraseña(String nombre, String viejaContra, String nuevaContra) {
 		String contraGuardada = obtenerContraseña(nombre);
