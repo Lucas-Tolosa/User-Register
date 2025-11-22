@@ -68,30 +68,12 @@ public class RegistroUsuario {
 	}
 	
 	public static void login(String nombre, String contraseña) {
-		String sql = "SELECT hash_password FROM usuarios WHERE nombre = ?";
-		
-		try(Connection con = Conexion.conectar();
-			PreparedStatement ps = con.prepareStatement(sql);){
-				ps.setString(1, nombre);
-				
-				try(ResultSet rs = ps.executeQuery()){
-					if(rs.next()) {
-						String conGuardada = rs.getString("hash_password");
+					
+						String conGuardada = obtenerContraseña(nombre);
 						String conIngresada = hash(contraseña);
 						if(conGuardada.equals(conIngresada)) {
 							System.out.println("se ha ingresado correctamente, Bienvenido :" + nombre);
-						}else {
-							System.out.println("La contraseña es Incorrecta");
 						}
-						
-					}else {
-						System.out.println("el usuario no existe");
-					}
-				}
-				
-		} catch (SQLException e) {
-			System.out.println("ha ocurrido un error: " + e.getMessage());
-		}
 	}
 	
 	public static String obtenerContraseña(String nombre) {
@@ -114,38 +96,29 @@ public class RegistroUsuario {
 		return "error";
 	}
 	public static void actualizarContraseña(String nombre, String viejaContra, String nuevaContra) {
-		String sql  = "SELECT hash_password FROM usuarios WHERE nombre = ?";
 		
-		try(Connection conec = Conexion.conectar()){
-			try(PreparedStatement ps = conec.prepareStatement(sql)){
-			ps.setString(1, nombre);
-			try(ResultSet rs = ps.executeQuery()){
-				if(rs.next()) {
-					String contraGuardada = rs.getString("hash_password");
+					String contraGuardada = obtenerContraseña(nombre);
+					System.out.println(contraGuardada);
 					String contraVieja = hash(viejaContra);
 					if(contraGuardada.equals(contraVieja)) {
 						String update = "Update usuarios SET hash_password = ? WHERE nombre = ? ";
-						try(	
-								PreparedStatement ppss =conec.prepareStatement(update)){
+						try(Connection conec = Conexion.conectar()){
+						try(PreparedStatement ppss =conec.prepareStatement(update)){
 							ppss.setString(1, hash(nuevaContra));
 							ppss.setString(2, nombre);
 							ppss.executeUpdate();
 							System.out.println("Se ha cambiado la contraseña");
+						
 							return;
+
 						}
-					
+						}catch (SQLException e) {
+			e.printStackTrace();
+						}
 					}else {
 						System.out.println("contraseña incorrecta");
-					}
-					
-				} else {
-					System.out.println("no existe el usuario");
-				}
-			}
-			
-		} 
-		}catch (SQLException e) {
-			e.printStackTrace();
+					 
+		
 		
 		}
 	}
