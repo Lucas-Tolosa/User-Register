@@ -54,6 +54,8 @@ public class RegistroUsuario {
 						}
 						
 						String conGuardada = obtenerContraseña(nombre);
+						if(conGuardad)
+						
 						String conIngresada = hashConSalt(contraseña,salt);
 						if(conGuardada.equals(conIngresada)) {
 							System.out.println("se ha ingresado correctamente, Bienvenido :" + nombre);
@@ -148,6 +150,10 @@ public class RegistroUsuario {
 				return;
 			}
 			String savePass = obtenerContraseña(nombre);
+			if(savePass == null) {
+				System.out.println("La contrasela no coincide");
+				return;
+			}
 			String pass = hashConSalt(contraseña,salt);
 			if(savePass.equals(pass)) {
 				String delete = "DELETE FROM usuarios WHERE nombre = ?";
