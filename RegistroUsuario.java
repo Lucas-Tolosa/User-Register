@@ -117,11 +117,11 @@ public class RegistroUsuario {
 		if(salt==null) {
 			System.out.println("Usuario Inexistente");
 			return;
-		}
+		} 
 		String newSalt = generarSalt();
 		String contraVieja = hashConSalt(viejaContra,salt);
 		if(contraGuardada.equals(contraVieja)) {
-			String update = "Update usuarios SET hash_password = ?, salt = ? WHERE nombre = ? ";
+			String update = "UPDATE usuarios SET hash_password = ?, salt = ? WHERE nombre = ? ";
 			try(Connection conec = Conexion.conectar()){
 				try(PreparedStatement ppss =conec.prepareStatement(update)){
 					ppss.setString(1, hashConSalt(nuevaContra,newSalt));
