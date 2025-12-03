@@ -54,8 +54,6 @@ public class RegistroUsuario {
 						}
 						
 						String conGuardada = obtenerContraseña(nombre);
-						if(conGuardad)
-						
 						String conIngresada = hashConSalt(contraseña,salt);
 						if(conGuardada.equals(conIngresada)) {
 							System.out.println("se ha ingresado correctamente, Bienvenido :" + nombre);
@@ -114,12 +112,12 @@ public class RegistroUsuario {
 		return null;
 	}
 	public static void actualizarContraseña(String nombre, String viejaContra, String nuevaContra) {
-		String contraGuardada = obtenerContraseña(nombre);
 		String salt = obtenerSalt(nombre);
 		if(salt==null) {
 			System.out.println("Usuario Inexistente");
 			return;
 		} 
+		String contraGuardada = obtenerContraseña(nombre);
 		String newSalt = generarSalt();
 		String contraVieja = hashConSalt(viejaContra,salt);
 		if(contraGuardada.equals(contraVieja)) {
@@ -151,7 +149,7 @@ public class RegistroUsuario {
 			}
 			String savePass = obtenerContraseña(nombre);
 			if(savePass == null) {
-				System.out.println("La contrasela no coincide");
+				System.out.println("El usuario no existe");
 				return;
 			}
 			String pass = hashConSalt(contraseña,salt);
